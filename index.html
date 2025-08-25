@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adarsh Kumar | Tech Researcher & Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #6c63ff;
+            --secondary: #a45deb;
+            --accent: #4dc9e6;
+            --dark: #0f0c1d;
+            --darker: #090715;
+            --light: #f5f5f7;
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transition: all 0.1s ease;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.6s ease;
+            opacity: 0.5;
+        }
+
+        /* Hero section with animation */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(108, 99, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(77, 201, 230, 0.1) 0%, transparent 40%);
+            animation: pulse 8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            animation: fadeInDown 1.5s ease;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.5s ease;
+            color: #b8b8d1;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            animation: fadeIn 2s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            margin: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-cta:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-cta:hover:before {
+            opacity: 1;
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+        }
+
+        /* Animated elements */
+        .animated-element {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .element-1 {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .element-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 10%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .element-3 {
+            width: 60px;
+            height: 60px;
+            top: 40%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* Scroll animation section */
+        .scroll-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5rem 2rem;
+            background: var(--dark);
+        }
+
+        .scroll-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .scroll-item {
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-item h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .scroll-item h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .scroll-item p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #b8b8d1;
+        }
+
+        /* Research section */
+        .research-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .research-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.8rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .research-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .research-item h3 {
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .research-item p {
+            font-size: 1rem;
+            color: #a5a5c3;
+        }
+
+        .research-item .date {
+            color: var(--primary);
+            font-weight: 500;
+            margin-top: 1rem;
+            display: block;
+        }
+
+        /* Skills section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .skill i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .skill h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .skill p {
+            color: #a5a5c3;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: var(--light);
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            background: var(--gradient-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .scroll-item h2 {
+                font-size: 2rem;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .research-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Hero section -->
+    <section class="hero">
+        <div class="animated-element element-1"></div>
+        <div class="animated-element element-2"></div>
+        <div class="animated-element element-3"></div>
+        
+        <div class="hero-content">
+            <h1>ADARSH KUMAR</h1>
+            <p><span class="highlight">Tech Researcher</span> | <span class="highlight">Full-Stack Developer</span> | <span class="highlight">AI Enthusiast</span></p>
+            <p>Published 5 Research Papers | Completed 4 Tech Internships</p>
+            <div class="cta-buttons">
+                <a href="#research" class="hero-cta">View My Work</a>
+                <a href="#contact" class="hero-cta cta-secondary">Get In Touch</a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);">
+            <div style="width: 30px; height: 50px; border: 2px solid rgba(255,255,255,0.2); border-radius: 15px; position: relative;">
+                <div style="width: 4px; height: 10px; background: var(--accent); border-radius: 2px; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); animation: scroll 2s infinite;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="scroll-section">
+        <div class="scroll-content">
+            <div class="scroll-item">
+                <h2>About Me</h2>
+                <p>I'm a passionate technology researcher and full-stack developer with expertise in creating innovative digital solutions. With 5 published research papers and 4 technical internships, I've honed my skills in both theoretical and practical aspects of technology.</p>
+                <p>My work combines technical expertise with research insights to build applications that are not only functional but also push the boundaries of what's possible in web technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research & Internship section -->
+    <section id="research" class="scroll-section" style="background: var(--darker);">
+        <div class="scroll-content">
+            <div class="scroll-item">
+                <h2>Research & Technical Experience</h2>
+                <p>I've contributed to the tech community through research and hands-on experience:</p>
+                
+                <div class="research-container">
+                    <div class="research-item">
+                        <h3>AI-Powered Web Development</h3>
+                        <p>Research on integrating machine learning into modern web development workflows.</p>
+                        <span class="date">Published: International Journal of Advanced Computer Science, 2023</span>
+                    </div>
+                    <div class="research-item">
+                        <h3>Optimizing React Performance</h3>
+                        <p>Investigating techniques for improving rendering performance in large-scale React applications.</p>
+                        <span class="date">Published: Journal of Web Engineering, 2023</span>
+                    </div>
+                    <div class="research-item">
+                        <h3>Cloud Infrastructure Optimization</h3>
+                        <p>Developed cost-effective cloud solutions for startups during my tech internship.</p>
+                        <span class="date">Tech Internship • Summer 2022</span>
+                    </div>
+                    <div class="research-item">
+                        <h3>Blockchain for Data Security</h3>
+                        <p>Research on implementing blockchain technology for secure data transactions.</p>
+                        <span class="date">Published: IEEE Security & Privacy, 2022</span>
+                    </div>
+                    <div class="research-item">
+                        <h3>Full-Stack Development</h3>
+                        <p>Built responsive web applications using modern frameworks during my internship.</p>
+                        <span class="date">Tech Internship • Spring 2022</span>
+                    </div>
+                    <div class="research-item">
+                        <h3>Machine Learning Algorithms</h3>
+                        <p>Research on comparative analysis of ML algorithms for predictive analytics.</p>
+                        <span class="date">Published: Journal of Artificial Intelligence Research, 2022</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills section -->
+    <section id="skills" class="scroll-section">
+        <div class="scroll-content">
+            <div class="scroll-item">
+                <h2>Technical Skills</h2>
+                <p>As a developer and researcher, I've mastered a wide range of technologies:</p>
+                
+                <div class="skills-container">
+                    <div class="skill">
+                        <i class="fas fa-code"></i>
+                        <h3>Frontend Development</h3>
+                        <p>React, Angular, Vue, JavaScript, TypeScript</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fas fa-server"></i>
+                        <h3>Backend Development</h3>
+                        <p>Node.js, Express, Django, Ruby on Rails</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fas fa-database"></i>
+                        <h3>Database Management</h3>
+                        <p>MongoDB, PostgreSQL, MySQL, Firebase</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Cloud & DevOps</h3>
+                        <p>AWS, Docker, Kubernetes, CI/CD</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI/ML</h3>
+                        <p>TensorFlow, PyTorch, Scikit-learn, NLP</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fas fa-flask"></i>
+                        <h3>Research Methods</h3>
+                        <p>Data Analysis, Experimental Design, Academic Writing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section -->
+    <footer id="contact">
+        <h2>Let's Connect</h2>
+        <p>Feel free to reach out for research collaborations or tech projects</p>
+        
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-google scholar"></i></a>
+        </div>
+        
+        <p>&copy; 2023 Adarsh Kumar. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            // Follower cursor with delay
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // Change cursor on click
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.2)';
+        });
+        
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursorFollower.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+        
+        // Change cursor when hovering over links
+        const links = document.querySelectorAll('a, button, .research-item, .skill');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            });
+            
+            link.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursorFollower.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        });
+        
+        // Scroll animation
+        const scrollItems = document.querySelectorAll('.scroll-item');
+        
+        const scrollAnimation = () => {
+            const windowHeight = window.innerHeight;
+            scrollItems.forEach(item => {
+                const position = item.getBoundingClientRect().top;
+                
+                if (position < windowHeight - 100) {
+                    item.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', scrollAnimation);
+        window.addEventListener('load', scrollAnimation);
+        
+        // Scroll indicator animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes scroll {
+                0% { opacity: 0; top: 10px; }
+                50% { opacity: 1; }
+                100% { opacity: 0; top: 30px; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
